@@ -27,7 +27,8 @@ export function isMobileGetStartedVisitor(): boolean {
   return /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
 }
 
-const GET_STARTED = '/get-started/';
+/** The phone's path to Antseed Desktop. */
+export const GET_STARTED = '/get-started/';
 
 /* On phones, download links route to the /get-started flow instead of downloading an installer the device can't run. Desktop keeps
    the direct download. */

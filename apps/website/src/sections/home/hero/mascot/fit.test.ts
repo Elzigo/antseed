@@ -51,3 +51,10 @@ test('on a landscape tablet (1024 × 768) it shows, a third past the right edge 
   assert.ok(left(TABLET_1024, f) >= TABLET_1024.install!.right + 16, 'clear of the install block');
   assert.ok(top(TABLET_1024, f.w) >= TABLET_1024.title.bottom, 'below the title');
 });
+
+test('on a phone it shows under the get-started button in the install block\'s place, its antennae clear of it', () => {
+  const PHONE_390: Room = {W: 358, H: 542, title: {left: 16, top: 90, right: 342, bottom: 264}, install: {left: 16, top: 280, right: 342, bottom: 324}};
+  const f = fit(PHONE_390);
+  assert.ok(f.shows);
+  assert.ok(top(PHONE_390, f.w) >= PHONE_390.install!.bottom + 16);
+});

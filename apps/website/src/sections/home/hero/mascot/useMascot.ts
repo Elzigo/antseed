@@ -27,7 +27,7 @@ export function useMascot({refs, hand, classes, active, still}: Options): void {
         const el = <T extends HTMLElement>(ref: RefObject<HTMLElement | null>) => ref.current as T;
         scene.current = new MascotScene({
           card: el(r.card), puppet: el<HTMLCanvasElement>(r.puppet), fore: el<HTMLCanvasElement>(r.fore), groundSeed: el(r.groundSeed),
-          cursor, install: el(r.install), title: el(r.title), paint: el(r.paint), night: el(r.night), film: r.film.current,
+          cursor, install: el(r.install), start: el(r.start), title: el(r.title), paint: el(r.paint), night: el(r.night), film: r.film.current,
           seedImage: () => cursor.querySelector('img'),
         }, hand, classes, still);
         scene.current.setActive(activeRef.current);

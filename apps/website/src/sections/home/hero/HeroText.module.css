@@ -39,3 +39,8 @@
   .pill { top: -10px; }
   .title { height: auto; padding: 12px 0; font-size: 46px; line-height: 50px; white-space: normal; }
 }
+
+/* the phone's way on, in the install block's place: shown where that block is left out (InstallPanel.module.css), 28px under the
+   title's last line like the other first screens' buttons under their sub line (the title's 12 padding, the 10 gap, 6) */
+.content .phoneStart { display: none; }
+@media (max-width: 760px) { .content .phoneStart { display: flex; margin-top: 6px; } }

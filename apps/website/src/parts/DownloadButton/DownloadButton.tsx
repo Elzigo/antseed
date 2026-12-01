@@ -9,7 +9,8 @@ import styles from './DownloadButton.module.css';
  */
 export type DownloadLabel = 'product' | 'os' | 'nav';
 
-const PHONE_LABEL = 'Get Antseed Desktop →';
+/** A phone's label: the button leads to /get-started. The homepage's first screen shows it on a phone too. */
+export const PHONE_LABEL = 'Get Antseed Desktop →';
 
 type Props = {label?: DownloadLabel; size?: ButtonSize; className?: string};
 

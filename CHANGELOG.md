@@ -6,6 +6,10 @@ This project uses selective package publishing. Each release entry lists the pub
 
 ## Unreleased
 
+### Fixed
+
+- Website: on phones, the homepage's first screen has a button again. The download block stays hidden there, and a "Get Antseed Desktop →" button to `/get-started/` now takes its place; the ant under it keeps clear of it. Tablets and desktops are unchanged.
+
 ## 2026-12-01 — CLI 0.1.269, Desktop 0.2.103
 
 ### Packages
