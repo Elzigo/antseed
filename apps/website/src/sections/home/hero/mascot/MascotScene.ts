@@ -24,7 +24,8 @@ const GROUND = {left: 38, bottom: 20};   // the seed on the ground: px left of t
 
 export type SceneEls = {
   card: HTMLElement; puppet: HTMLCanvasElement; fore: HTMLCanvasElement; groundSeed: HTMLElement; cursor: HTMLElement; install: HTMLElement;
-  title: HTMLElement; paint: HTMLElement; night: HTMLElement; film: HTMLVideoElement | null; seedImage: () => HTMLImageElement | null;
+  /** the get-started button row that takes the install block's place on a phone */
+  start: HTMLElement; title: HTMLElement; paint: HTMLElement; night: HTMLElement; film: HTMLVideoElement | null; seedImage: () => HTMLImageElement | null;
 };
 export type SceneClasses = {seeding: string; overUi: string; empty: string; groundOn: string; groundTaken: string; lifting: string};
 
@@ -136,7 +137,7 @@ export class MascotScene {
 
   private tick(now: number, dt: number) {
     const art = this.art!;
-    const {card, puppet, install, title, groundSeed} = this.els;
+    const {card, puppet, install, start, title, groundSeed} = this.els;
     const W = card.clientWidth;
     const H = card.clientHeight;
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -144,10 +145,12 @@ export class MascotScene {
 
     const [bx0, by0, bx1, by1] = RIG.bounds;
     const cr = card.getBoundingClientRect();
-    const ir = install.getBoundingClientRect();   // none on a phone
+    // the block under the title: the install block, or on a phone the get-started button in its place
+    const ir = install.getBoundingClientRect();
+    const block = ir.width ? ir : start.getBoundingClientRect();
     const tr = title.getBoundingClientRect();
     const inCard = (b: DOMRect) => ({left: b.left - cr.left, top: b.top - cr.top, right: b.right - cr.left, bottom: b.bottom - cr.top});
-    const {w, right, shows} = fit({W, H, title: inCard(tr), install: ir.width ? inCard(ir) : null});
+    const {w, right, shows} = fit({W, H, title: inCard(tr), install: block.width ? inCard(block) : null});
     const k = w / (bx1 - bx0);
     // the frame's origin, mirrored
     const fx = W - right + bx0 * k;

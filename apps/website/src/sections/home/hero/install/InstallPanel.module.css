@@ -97,5 +97,5 @@
   .close::after, .older::after { content: ''; position: absolute; inset: -8px; }
   .older::after { inset: -12px 0 -14px; }
 }
-/* no downloads on a phone: the block is left out, nothing in its place */
+/* no downloads on a phone: the block is left out, and the hero shows one button to /get-started in its place (HeroText.module.css) */
 @media (max-width: 760px) { .install { display: none; } }

@@ -1,8 +1,8 @@
 import {RIG, TUNING} from './rig.ts';
 
-const CLEAR = 16;               // px kept between it and the install block
+const CLEAR = 16;               // px kept between it and the install block (on a phone, the get-started button)
 
-/** A box in the card's px. `install` is null where the block is hidden (a phone). */
+/** A box in the card's px. `install` is the block under the title: the install block, or on a phone the get-started button in its place. */
 type Box = {left: number; top: number; right: number; bottom: number};
 export type Room = {W: number; H: number; title: Box; install: Box | null};
 

@@ -1,4 +1,4 @@
-import type {JSX, MouseEventHandler, ReactNode} from 'react';
+import type {JSX, MouseEventHandler, ReactNode, Ref} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import type {Reveal} from './Heading';
@@ -54,9 +54,11 @@ type ActionsProps = {
   /** Reveal on scroll, or `'lead'`: in a first screen's offer, fading up after its sub line. */
   reveal?: Reveal;
   className?: string;
+  /** The row's element, for code that measures it. */
+  ref?: Ref<HTMLDivElement>;
   children: ReactNode;
 };
 
-export function Actions({fill, reveal, className, children}: ActionsProps): JSX.Element {
-  return <div className={clsx(styles.actions, fill && styles.fill, className)} data-rv={reveal === 'lead' ? 'lead' : reveal ? '' : undefined}>{children}</div>;
+export function Actions({fill, reveal, className, ref, children}: ActionsProps): JSX.Element {
+  return <div ref={ref} className={clsx(styles.actions, fill && styles.fill, className)} data-rv={reveal === 'lead' ? 'lead' : reveal ? '' : undefined}>{children}</div>;
 }
